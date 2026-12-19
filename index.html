@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MFL ADP</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tabulator-tables@6/dist/css/tabulator_midnight.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="site-nav"></nav>
+
+  <main>
+    <h1>MFL ADP</h1>
+    <p class="subtitle">Average draft position across MFL drafts. Click a header to sort, or use the filters under it.</p>
+    <div id="data-table"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tabulator-tables@6/dist/js/tabulator.min.js"></script>
+  <script src="js/table.js"></script>
+  <script>
+    // To make a new page: copy this file, change the <title>, <h1>, the CSV path
+    // and the columns below, then add the page to SITE_PAGES in js/table.js.
+    loadTable("data-table", "adp_mfl.csv", {
+      initialSort: [{ column: "overall_avg", dir: "asc" }],
+      pageSize: 25,
+      columns: {
+        player_id:   { visible: false },
+        player_name: { title: "Player", frozen: true, filter: "text" },
+        pos:         { title: "Pos", filter: "list" },
+        team:        { title: "Team", filter: "list" },
+        n:           { title: "Drafts" },
+        overall_avg: { title: "ADP", decimals: 2 },
+        overall_sd:  { title: "ADP SD", decimals: 2 },
+        pos_avg:     { title: "Pos ADP", decimals: 2 },
+        pos_sd:      { title: "Pos SD", decimals: 2 },
+        overall_min: { title: "Earliest" },
+        overall_max: { title: "Latest" },
+        pos_min:     { title: "Pos Earliest" },
+        pos_max:     { title: "Pos Latest" },
+      },
+    });
+  </script>
+</body>
+</html>
